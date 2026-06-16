@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Turismo Atlántico Bot</title>
+
+<link rel="stylesheet" href="css/estilos.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- LOADER -->
+<!-- ===================================== -->
+
+<div id="loader">
+
+<div class="loader-box">
+
+<i class="fas fa-umbrella-beach"></i>
+
+<h2>Turismo Atlántico Bot</h2>
+
+<p>Cargando información turística...</p>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- SIDEBAR -->
+<!-- ===================================== -->
+
+<aside class="sidebar">
+
+<div class="sidebar-logo">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-LjtmSrXO1Q14HnxJiEOUVG3bh4vsNxLRow&s" alt="Logo">
+
+<h2>Turismo Atlántico</h2>
+
+</div>
+
+<button class="menu-btn" onclick="enviarOpcion('1')">
+👋 Bienvenida
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('2')">
+🏖️ Turismo
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('3')">
+📍 Atlántico
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('4')">
+🏨 Hoteles
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('5')">
+🍽️ Restaurantes
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('6')">
+🎭 Eventos
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('7')">
+🚗 Transporte
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('8')">
+🗺️ Itinerarios
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('9')">
+❓ FAQ
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('10')">
+🔎 Buscar
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('11')">
+📻 Emisoras
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('12')">
+📺 TV
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('13')">
+🌐 Internet
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('14')">
+💰 Presupuesto
+</button>
+
+<button class="menu-btn" onclick="enviarOpcion('15')">
+📊 Estadísticas
+</button>
+
+<hr>
+
+<button class="menu-btn" onclick="calculadoraViaje()">
+💰 Calculadora
+</button>
+
+<button class="menu-btn" onclick="recomendarViaje()">
+🎯 Recomendaciones
+</button>
+
+<button class="menu-btn" onclick="mostrarHistorial()">
+📜 Historial
+</button>
+
+<button class="menu-btn" onclick="exportarConversacion()">
+💾 Exportar
+</button>
+
+<button class="menu-btn" onclick="verEstadisticas()">
+📈 Estadísticas
+</button>
+
+<button class="menu-btn" onclick="modoAdmin()">
+🔒 Admin
+</button>
+
+</aside>
+
+<!-- ===================================== -->
+<!-- CONTENEDOR PRINCIPAL -->
+<!-- ===================================== -->
+
+<div class="main-container">
+
+<header class="chat-header">
+
+<div class="header-left">
+
+<button
+class="menu-toggle"
+onclick="toggleMenu()">
+
+☰
+
+</button>
+
+<h1>
+
+🌴 Turismo Atlántico Bot
+
+</h1>
+
+<p>
+
+Tu asistente turístico inteligente
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<div id="reloj">
+
+🕒 Cargando...
+
+</div>
+
+<button
+class="dark-btn"
+onclick="toggleDarkMode()">
+
+🌙 Modo Oscuro
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ===================================== -->
+<!-- DESTINO DESTACADO -->
+<!-- ===================================== -->
+
+<section class="hero">
+
+<div class="hero-card">
+
+<img
+src="https://static.wixstatic.com/media/c0e503_057a1c5a80574dd2bd07b1b07ad99043~mv2.png/v1/fill/w_568,h_328,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c0e503_057a1c5a80574dd2bd07b1b07ad99043~mv2.png"
+alt="Puerto Colombia">
+
+<div>
+
+<h2>
+
+⭐ Destino Destacado
+
+</h2>
+
+<h3>
+
+Puerto Colombia
+
+</h3>
+
+<p>
+
+Historia, gastronomía,
+playas y cultura del Atlántico.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- ACCESOS RAPIDOS -->
+<!-- ===================================== -->
+
+<section class="quick-actions">
+
+<button onclick="enviarOpcion('2')">
+🏖️ Turismo
+</button>
+
+<button onclick="enviarOpcion('4')">
+🏨 Hoteles
+</button>
+
+<button onclick="enviarOpcion('5')">
+🍽️ Restaurantes
+</button>
+
+<button onclick="enviarOpcion('7')">
+🚗 Transporte
+</button>
+
+<button onclick="enviarOpcion('8')">
+🗺️ Itinerarios
+</button>
+
+<button onclick="enviarOpcion('14')">
+💰 Presupuesto
+</button>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CHAT -->
+<!-- ===================================== -->
+
+<section
+id="chat"
+class="chat-container">
+
+<div class="mensaje bot">
+
+<h2>
+
+🌴 Bienvenido a Turismo Atlántico Bot
+
+</h2>
+
+<p>
+
+Soy tu asistente turístico especializado
+en el Departamento del Atlántico.
+
+</p>
+
+<p>
+
+Puedo ayudarte con:
+
+</p>
+
+<ul>
+
+<li>🏖️ Playas</li>
+
+<li>🏨 Hoteles</li>
+
+<li>🍽️ Restaurantes</li>
+
+<li>🎭 Eventos</li>
+
+<li>🚗 Transporte</li>
+
+<li>🗺️ Itinerarios</li>
+
+<li>📻 Emisoras</li>
+
+<li>📺 TV</li>
+
+<li>🌐 Internet</li>
+
+<li>💰 Presupuestos</li>
+
+</ul>
+
+<hr>
+
+<h3>
+
+📋 Menú Principal
+
+</h3>
+
+<ul>
+
+<li>1. Bienvenida</li>
+<li>2. Turismo</li>
+<li>3. Atlántico</li>
+<li>4. Hoteles</li>
+<li>5. Restaurantes</li>
+<li>6. Eventos</li>
+<li>7. Transporte</li>
+<li>8. Itinerarios</li>
+<li>9. FAQ</li>
+<li>10. Buscador</li>
+<li>11. Emisoras</li>
+<li>12. TV</li>
+<li>13. Internet</li>
+<li>14. Presupuesto</li>
+<li>15. Estadísticas</li>
+
+</ul>
+
+<hr>
+
+<p>
+
+Ejemplos:
+
+</p>
+
+<ul>
+
+<li>2</li>
+<li>4.3</li>
+<li>5.2.1</li>
+<li>hotel lujo</li>
+<li>playa</li>
+<li>carnaval</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- INPUT -->
+<!-- ===================================== -->
+
+<footer class="chat-footer">
+
+<div class="input-area">
+
+<input
+type="text"
+id="mensaje"
+placeholder="Escribe una opción o consulta...">
+
+<button
+onclick="enviarMensaje()">
+
+<i class="fas fa-paper-plane"></i>
+
+</button>
+
+</div>
+
+</footer>
+
+</div>
+
+<!-- ===================================== -->
+<!-- SCRIPTS -->
+<!-- ===================================== -->
+
+<script src="js/chatbot.js"></script>
+
+</body>
+
+</html>
